@@ -192,7 +192,6 @@ def create_visualizations(df: pd.DataFrame) -> None:
     _save_chart(fig, "top_actors.png")
 
 
-
 def build_insights(df: pd.DataFrame) -> list[str]:
     types = df["type"].value_counts()
     movie_share = 100 * types.get("Movie", 0) / max(len(df), 1)
@@ -322,3 +321,166 @@ def create_insights_report(df: pd.DataFrame) -> None:
     genres_count = df.explode("genres")["genres"].nunique()
     movie_share = 100 * movies / max(total, 1)
     insights = build_insights(df)
+
+    with PdfPages(REPORT_FILE) as pdf:
+        fig = new_page("Executive summary", 1)
+        fig.text(0.075, 0.86, "CONTENT", fontsize=30, weight="bold", color=DARK)
+        fig.text(0.075, 0.81, "ANALYSIS", fontsize=30, weight="bold", color=RED)
+        fig.text(
+            0.075, 0.775,
+            "A descriptive review of the Netflix title catalog",
+            fontsize=12, color="#555555",
+        )
+        fig.text(
+            0.075, 0.738,
+            "Independent analysis  |  Catalog metadata snapshot",
+            fontsize=9, color="#777777",
+        )
+
+        gap = 0.012
+        card_width = (0.85 - 4 * gap) / 5
+        for index, (label, value) in enumerate(
+            [
+                ("Titles", f"{total:,}"),
+                ("Movies", f"{movies:,}"),
+                ("TV Shows", f"{shows:,}"),
+                ("Countries", f"{countries_count:,}"),
+                ("Genres", f"{genres_count:,}"),
+            ]
+        ):
+            add_kpi(fig, 0.075 + index * (card_width + gap), 0.60, card_width, label, value)
+
+        add_chart(fig, "format", "Catalog format mix", (0.12, 0.30, 0.76, 0.25))
+        fig.text(
+            0.075, 0.225, "AT A GLANCE", fontsize=10, weight="bold", color=RED,
+        )
+        fig.text(
+            0.075, 0.185,
+            f"Movies make up {movie_share:.1f}% of the titles in this snapshot. "
+            "Country and genre counts may include multiple values per title.",
+            fontsize=10, color=DARK, wrap=True,
+        )
+        fig.text(
+            0.075, 0.105,
+            "This report summarizes catalog metadata only. It does not measure viewing, "
+            "subscriber behavior, availability today, or business performance.",
+            fontsize=8, color="#666666", wrap=True,
+        )
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = new_page("Catalog profile", 2)
+        fig.text(0.075, 0.89, "Catalog profile", fontsize=20, weight="bold", color=DARK)
+        fig.text(
+            0.075, 0.855, "Format, genre, and audience rating distribution",
+            fontsize=10, color="#666666",
+        )
+        add_chart(fig, "format", "Movies and TV Shows", (0.10, 0.55, 0.38, 0.27))
+        add_chart(fig, "genres", "Most common genres", (0.52, 0.53, 0.38, 0.30))
+        add_chart(fig, "ratings", "Audience ratings", (0.12, 0.16, 0.76, 0.32))
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = new_page("Geographic profile", 3)
+        fig.text(0.075, 0.89, "Where titles are produced", fontsize=20,
+                 weight="bold", color=DARK)
+        fig.text(
+            0.075, 0.855,
+            "Top production countries in the catalog snapshot",
+            fontsize=10, color="#666666",
+        )
+        add_chart(fig, "countries", "Top production countries", (0.09, 0.26, 0.82, 0.55))
+        fig.text(
+            0.09, 0.18,
+            "A title linked to more than one country is counted once for each country listed.",
+            fontsize=8, color="#666666",
+        )
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = new_page("Time trends", 4)
+        fig.text(0.075, 0.89, "Catalog timing", fontsize=20, weight="bold", color=DARK)
+        fig.text(
+            0.075, 0.855,
+            "Original release years and recorded additions are distinct timelines",
+            fontsize=10, color="#666666",
+        )
+        add_chart(fig, "releases", "Titles by original release year",
+                  (0.12, 0.49, 0.76, 0.31))
+        add_chart(fig, "months", "Titles added by month",
+                  (0.12, 0.12, 0.76, 0.29))
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = new_page("Directors", 5)
+        fig.text(0.075, 0.89, "Directors in the catalog", fontsize=20,
+                 weight="bold", color=DARK)
+        fig.text(
+            0.075, 0.855, "Top 20 directors by title count",
+            fontsize=10, color="#666666",
+        )
+        add_chart(fig, "directors", "Titles by director", (0.09, 0.12, 0.82, 0.70))
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = new_page("Cast", 6)
+        fig.text(0.075, 0.89, "Actors in the catalog", fontsize=20,
+                 weight="bold", color=DARK)
+        fig.text(
+            0.075, 0.855, "Top 20 actors by title count",
+            fontsize=10, color="#666666",
+        )
+        add_chart(fig, "actors", "Titles by actor", (0.09, 0.12, 0.82, 0.70))
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = new_page("Findings and recommendations", 7)
+        fig.text(0.075, 0.89, "Findings and recommendations", fontsize=19,
+                 weight="bold", color=DARK)
+        fig.text(
+            0.075, 0.855,
+            "Descriptive observations to guide further analysis",
+            fontsize=10, color="#666666",
+        )
+        y = 0.79
+        for index, insight in enumerate(insights, start=1):
+            fig.text(
+                0.09, y, f"{index:02d}", fontsize=14, weight="bold",
+                color=RED, va="top",
+            )
+            fig.text(
+                0.16, y, insight, fontsize=10, color=DARK, va="top",
+                wrap=True,
+            )
+            y -= 0.125
+        fig.text(
+            0.075, 0.125,
+            "SOURCE & LIMITATIONS",
+            fontsize=9, weight="bold", color=RED,
+        )
+        fig.text(
+            0.075, 0.095,
+            "Source: public Netflix titles dataset mirror hosted on Hugging Face, based on the "
+            "Netflix Movies and TV Shows catalog dataset. Snapshot contents may vary. "
+            "The brand image was user-supplied; its original URL was not provided. "
+            "This dataset contains descriptive metadata only; recommendations should be tested "
+            "against viewing, retention, regional, and cost data.",
+            fontsize=8, color="#666666", wrap=True,
+        )
+        pdf.savefig(fig)
+        plt.close(fig)
+
+
+def run_analysis() -> pd.DataFrame:
+    df = load_clean_data()
+    create_visualizations(df)
+    create_insights_report(df)
+    print(f"Analyzed {len(df):,} titles.")
+    print(f"Cleaned data: {CLEAN_FILE}")
+    print(f"Charts: {IMAGE_DIR}")
+    print(f"Report: {REPORT_FILE}")
+    return df
+
+
+if __name__ == "__main__":
+    run_analysis()
