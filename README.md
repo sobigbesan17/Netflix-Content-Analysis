@@ -1,5 +1,5 @@
 # Netflix Content Analysis
-[![View PDF Report](https://img.shields.io/badge/View-Netflix_Insights_PDF-red?style=for-the-badge&logo=adobeacrobatreader)](https://github.com/sobigbesan17/Netflix-Content-Analysis/blob/main/reports/netflix_insights.pdf)
+[![View PDF Report](https://img.shields.io/badge/View-Netflix_Insights_PDF-red?style=for-the-badge&logo=adobeacrobatreader)](https://github.com/sobigbesan17/Netflix-Content-Analysis/blob/main/netflix-content-analysis/reports/netflix_insights.pdf)
 
 ![Netflix logo](netflix-content-analysis/assets/branding/netflix-logo.png)
 
