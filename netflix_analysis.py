@@ -190,3 +190,135 @@ def create_visualizations(df: pd.DataFrame) -> None:
     ax.set_xlabel("Titles")
     ax.set_ylabel("")
     _save_chart(fig, "top_actors.png")
+
+
+
+def build_insights(df: pd.DataFrame) -> list[str]:
+    types = df["type"].value_counts()
+    movie_share = 100 * types.get("Movie", 0) / max(len(df), 1)
+    country_counts = (
+        df.explode("countries").query("countries != 'Unknown'")["countries"].value_counts()
+    )
+    genre_counts = df.explode("genres")["genres"].value_counts()
+    tv_yearly = (
+        df.loc[df["type"] == "TV Show"].groupby("release_year").size()
+    )
+    movie_yearly = (
+        df.loc[df["type"] == "Movie"].groupby("release_year").size()
+    )
+    top_country = country_counts.index[0] if not country_counts.empty else "Unknown"
+    top_genre = genre_counts.index[0] if not genre_counts.empty else "Unknown"
+    peak_year = int(df["release_year"].value_counts().idxmax()) if df["release_year"].notna().any() else "Unknown"
+    tv_recent = int(tv_yearly.loc[tv_yearly.index >= 2015].sum())
+    movie_recent = int(movie_yearly.loc[movie_yearly.index >= 2015].sum())
+
+    return [
+        f"Movies represent {movie_share:.1f}% of titles in this dataset snapshot. "
+        "Review format mix against audience demand and completion metrics before changing the slate.",
+        f"{top_country} is the most frequently listed production country. "
+        "Country fields can contain multiple countries per title, so counts are non-exclusive.",
+        f"{top_genre} is the most common listed genre. "
+        "Use genre-level engagement and regional performance to prioritize acquisitions.",
+        f"The most common release year in this snapshot is {peak_year}. "
+        "Release year is not the same as the date content was added to Netflix.",
+        f"For titles released since 2015, the catalog contains {tv_recent:,} TV Shows and "
+        f"{movie_recent:,} Movies. Compare retention and viewing hours before prioritizing either format.",
+    ]
+
+
+def create_insights_report(df: pd.DataFrame) -> None:
+    REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update(
+        {
+            "font.family": "Arial",
+            "text.color": DARK,
+            "axes.labelcolor": DARK,
+            "xtick.color": DARK,
+            "ytick.color": DARK,
+        }
+    )
+    page_width, page_height = 8.27, 11.69
+    charts = {
+        "format": IMAGE_DIR / "movies_vs_tvshows.png",
+        "countries": IMAGE_DIR / "content_by_country.png",
+        "genres": IMAGE_DIR / "genre_distribution.png",
+        "releases": IMAGE_DIR / "release_trends.png",
+        "ratings": IMAGE_DIR / "rating_distribution.png",
+        "months": IMAGE_DIR / "monthly_additions.png",
+        "directors": IMAGE_DIR / "top_directors.png",
+        "actors": IMAGE_DIR / "top_actors.png",
+    }
+
+    def add_header(fig: plt.Figure, section: str, page: int) -> None:
+        fig.patches.append(
+            plt.Rectangle(
+                (0, 0.925), 1, 0.075, transform=fig.transFigure,
+                facecolor=DARK, edgecolor="none", zorder=-1,
+            )
+        )
+        logo_ax = fig.add_axes((0.075, 0.929, 0.055, 0.064))
+        logo_ax.imshow(plt.imread(ROOT / "assets" / "branding" / "netflix-logo.png"))
+        logo_ax.axis("off")
+        logo_ax.patch.set_alpha(0)
+        fig.text(
+            0.14, 0.948, "NETFLIX", fontsize=20, weight="bold",
+            color="white", va="center", fontfamily="Arial",
+        )
+        fig.text(
+            0.925, 0.948, section.upper(), fontsize=9, weight="bold",
+            color="white", ha="right", va="center",
+        )
+        fig.text(
+            0.925, 0.025, f"INDEPENDENT CATALOG ANALYSIS  •  {page:02d}",
+            fontsize=7, color="#777777", ha="right",
+        )
+        fig.lines.append(
+            plt.Line2D([0.075, 0.925], [0.055, 0.055], transform=fig.transFigure,
+                       color="#dddddd", linewidth=0.7)
+        )
+
+    def add_chart(
+        fig: plt.Figure,
+        key: str,
+        title: str,
+        rect: tuple[float, float, float, float],
+    ) -> None:
+        ax = fig.add_axes(rect)
+        image = plt.imread(charts[key])
+        ax.imshow(image, interpolation="lanczos")
+        ax.set_title(title, fontsize=12, loc="left", fontweight="bold", color=DARK, pad=8)
+        ax.axis("off")
+
+    def new_page(section: str, page: int) -> plt.Figure:
+        fig = plt.figure(figsize=(page_width, page_height), facecolor="white")
+        add_header(fig, section, page)
+        return fig
+
+    def add_kpi(
+        fig: plt.Figure,
+        x: float,
+        y: float,
+        width: float,
+        label: str,
+        value: str,
+    ) -> None:
+        card = plt.Rectangle(
+            (x, y), width, 0.105, transform=fig.transFigure,
+            facecolor=LIGHT, edgecolor="#e6e6e6", linewidth=0.8,
+            zorder=-1,
+        )
+        fig.patches.append(card)
+        fig.text(x + 0.12 * width, y + 0.064, value, fontsize=16,
+                 weight="bold", color=DARK, va="center")
+        fig.text(x + 0.12 * width, y + 0.027, label.upper(), fontsize=7,
+                 color="#666666", va="center")
+
+    total = len(df)
+    movies = int((df["type"] == "Movie").sum())
+    shows = int((df["type"] == "TV Show").sum())
+    countries_count = (
+        df.explode("countries").query("countries != 'Unknown'")["countries"].nunique()
+    )
+    genres_count = df.explode("genres")["genres"].nunique()
+    movie_share = 100 * movies / max(total, 1)
+    insights = build_insights(df)
