@@ -1,7 +1,7 @@
 # Netflix Content Analysis
 [![View PDF Report](https://img.shields.io/badge/View-Netflix_Insights_PDF-red?style=for-the-badge&logo=adobeacrobatreader)](https://github.com/sobigbesan17/Netflix-Content-Analysis/blob/main/reports/netflix_insights.pdf)
 
-![Netflix logo](assets/branding/netflix-logo.png)
+![Netflix logo](netflix-content-analysis/assets/branding/netflix-logo.png)
 
 This project explores Netflix movie and TV-show catalog metadata. It downloads a public CSV, cleans the data, looks at how the catalog is made up, creates eight charts, and produces a short PDF of findings.
 
@@ -72,17 +72,17 @@ Country and genre counts are non-exclusive: a title linked to multiple countries
 
 Running the analysis creates eight charts:
 
-![Movies vs TV Shows](images/movies_vs_tvshows.png)
+![Movies vs TV Shows](netflix-content-analysis/images/movies_vs_tvshows.png)
 
-![Top production countries](images/content_by_country.png)
+![Top production countries](netflix-content-analysis/images/content_by_country.png)
 
-![Most common genres](images/genre_distribution.png)
+![Most common genres](netflix-content-analysis/images/genre_distribution.png)
 
-![Titles by release year](images/release_trends.png)
+![Titles by release year](netflix-content-analysis/images/release_trends.png)
 
-![Content ratings](images/rating_distribution.png)
+![Content ratings](netflix-content-analysis/images/rating_distribution.png)
 
-![Additions by month](images/monthly_additions.png)
+![Additions by month](netflix-content-analysis/images/monthly_additions.png)
 
 ![Top directors](images/top_directors.png)
 
