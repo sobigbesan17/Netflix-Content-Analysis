@@ -41,5 +41,5 @@ def download_data() -> Path:
     return RAW_FILE
 
 
-if __name__ == "__main__"
+if __name__ == "__main__":
     download_data()
