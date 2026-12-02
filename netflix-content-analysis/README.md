@@ -1,18 +1,20 @@
-# Netflix-Content-Analysis
-A data analysis project exploring Netflix’s movies and TV shows using Python, Pandas, and data visualization. This project covers data cleaning, exploratory data analysis (EDA), and visual insights into content types, genres, countries, release trends, and ratings.
+# Netflix Content Analysis
+[![View PDF Report](https://img.shields.io/badge/View-Netflix_Insights_PDF-red?style=for-the-badge&logo=adobeacrobatreader)](https://github.com/sobigbesan17/Netflix-Content-Analysis/blob/main/reports/netflix_insights.pdf)
+
+![Netflix logo](assets/branding/netflix-logo.png)
+
+This project explores Netflix movie and TV-show catalog metadata. It downloads a public CSV, cleans the data, looks at how the catalog is made up, creates eight charts, and produces a short PDF of findings.
+
+> **Scope note:** This dataset covers catalog metadata only. It does not include Netflix viewing, subscriber, revenue, or recommendation data, so it cannot tell us what audiences prefer or whether catalog choices affect retention or other outcomes.
+
+## Brand image
+
+The Netflix N-mark image is stored in `assets/branding/netflix-logo.png`. It was provided as a local image file, and its original public URL was not included. It is used as a project visual and does not imply Netflix sponsorship or endorsement.
 
 ## Project overview
-This project turns a public Netflix catalogue snapshot into an analysis-ready dataset, explores content mix, geography, genres, ratings and time trends, and translates findings into business questions and recommendations.
 
-> **Important:** this is a historical catalogue snapshot, not Netflix's live catalogue, viewing behaviour, subscriber data or revenue. The dataset cannot establish what customers watch or prefer.
+This project takes a raw title-level CSV and turns it into a cleaned dataset, an exploratory analysis, charts, and questions for further research.
 
-## Business questions
-1. Which production countries contribute the most titles?
-2. How does the catalogue split between Movies and TV Shows?
-3. Which genres are most common?
-4. How has content release volume changed over time?
-5. Which audience ratings are most frequent?
-6. In which months were the most titles added?
-7. Which directors and cast members appear most often?
-8. How does the Movie/TV Show mix vary by country?
+## Business problem
 
+How does the catalog break down by format, country, genre, rating, and time? This analysis describes the catalog and can help guide further questions about content planning. Title counts alone do not show popularity or profitability.
