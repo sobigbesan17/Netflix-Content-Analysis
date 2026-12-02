@@ -72,21 +72,21 @@ Country and genre counts are non-exclusive: a title linked to multiple countries
 
 Running the analysis creates eight charts:
 
-![Movies vs TV Shows](images/movies_vs_tvshows.png)
+![Movies vs TV Shows](netflix-content-analysis/images/movies_vs_tvshows.png)
 
-![Top production countries](images/content_by_country.png)
+![Top production countries](netflix-content-analysis/images/content_by_country.png)
 
-![Most common genres](images/genre_distribution.png)
+![Most common genres](netflix-content-analysis/images/genre_distribution.png)
 
-![Titles by release year](images/release_trends.png)
+![Titles by release year](netflix-content-analysis/images/release_trends.png)
 
-![Content ratings](images/rating_distribution.png)
+![Content ratings](netflix-content-analysis/images/rating_distribution.png)
 
-![Additions by month](images/monthly_additions.png)
+![Additions by month](netflix-content-analysis/images/monthly_additions.png)
 
-![Top directors](images/top_directors.png)
+![Top directors](netflix-content-analysis/images/top_directors.png)
 
-![Top actors](images/top_actors.png)
+![Top actors](netflix-content-analysis/images/top_actors.png)
 
 The PDF is saved to `reports/netflix_insights.pdf`.
 
