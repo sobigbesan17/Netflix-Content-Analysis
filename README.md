@@ -1,7 +1,7 @@
 # Netflix Content Analysis
 [![View PDF Report](https://img.shields.io/badge/View-Netflix_Insights_PDF-red?style=for-the-badge&logo=adobeacrobatreader)](https://github.com/sobigbesan17/Netflix-Content-Analysis/blob/main/netflix-content-analysis/reports/netflix_insights.pdf)
 
-![Netflix logo](netflix-content-analysis/assets/branding/netflix-logo.png)
+![Netflix logo](assets/branding/netflix-logo.png)
 
 This project explores Netflix movie and TV-show catalog metadata. It downloads a public CSV, cleans the data, looks at how the catalog is made up, creates eight charts, and produces a short PDF of findings.
 
